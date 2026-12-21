@@ -32,6 +32,8 @@ const registro: Caso[] = [
       { titulo: 'Telemetro · Datos que el MINSA identificó en su comunicado', url: 'https://www.telemetro.com/nacionales/cedulas-telefonos-y-registros-vacunacion-estos-son-los-datos-comprometidos-los-sistemas-del-minsa-n6100971/amp' },
       { titulo: 'TVN Noticias · Investigación del Ministerio Público', url: 'https://www.tvn-2.com/nacionales/ministerio-publico-investiga-vulneracion-datos-minsa-fernandoboydgalindo_1_2274856.html' },
       { titulo: 'La Estrella de Panamá · Aviso sobre correos enviados sin autorización', url: 'https://www.laestrella.com.pa/panama/nacional/minsa-confirma-acceso-no-autorizado-a-datos-de-vigilancia-epidemiologica-y-vacunacion-PP27934847' },
+      { titulo: 'TVN Noticias en Instagram · Investigación de los sistemas del MINSA', url: 'https://www.instagram.com/reel/DgxtJd4hp8Z/' },
+      { titulo: 'La Prensa en X · Advertencia del ministro de Salud', url: 'https://x.com/prensacom/status/2131060576600158677' },
     ],
   },
   {
@@ -43,11 +45,29 @@ const registro: Caso[] = [
     fecha: '2026-11-13',
     resumen: 'Exposición de información de clientes en una base de datos.',
     hechos: 'El 6 de noviembre, Do it Center detectó indicios de acceso sin autorización a una base de datos. El 13 de noviembre comunicó por correo a parte de sus clientes que el incidente comprometió la confidencialidad de su información.',
-    datos: 'El aviso citado por Nexo confirma la pérdida de confidencialidad de información de clientes. La mención de nombres y datos de tarjetas de crédito procede del resumen del correo que un ingeniero publicó en Instagram y que Nexo recogió en su artículo.',
+    datos: 'El aviso citado por Nexo confirma la pérdida de confidencialidad de información de clientes. Demóstenes García indicó en Instagram que el aviso mencionaba nombres, apellidos y datos de tarjetas de crédito. En una segunda publicación, explicó que la empresa vinculó el incidente con compras en su tienda en línea.',
     alcance: 'Según Nexo, cada destinatario recibió cuatro dígitos para identificar la tarjeta posiblemente afectada. Se desconoce qué parte del número pudo quedar expuesta y cuántos clientes resultaron afectados.',
     fuentes: [
       { titulo: 'Nexo · Correo de Do it Center a sus clientes', url: 'https://nexo.la/do-it-center-filtracion-datos-tarjetas/' },
+      { titulo: 'Demóstenes García en Instagram · Resumen del aviso a clientes', url: 'https://www.instagram.com/reel/DfsZQHPnMXa/' },
+      { titulo: 'Demóstenes García en Instagram · Respuesta de la empresa sobre compras en línea', url: 'https://www.instagram.com/reel/Df0YVvKks4g/' },
       { titulo: 'Devel Group · Cronología del aviso del 13 de noviembre, sin identificar al comercio', url: 'https://devel.group/blog/brecha-de-datos-confirmada-en-empresa-del-sector-retail-panama/' },
+    ],
+  },
+  {
+    id: 'laboratorio-clinico-fernandez-2026-09-29',
+    pais: 'PA',
+    estado: 'verificado',
+    nombre: 'Laboratorio Clínico Fernández',
+    sector: 'Privado',
+    fecha: '2026-09-29',
+    resumen: 'Acceso a nombres y números de cédula de pacientes.',
+    hechos: 'El laboratorio suspendió temporalmente sus sistemas y la atención presencial mientras investigaba un incidente informático. El 29 de septiembre, Devel Group publicó detalles del comunicado en el que el laboratorio confirmó que terceros accedieron sin autorización a información de un grupo de pacientes.',
+    datos: 'El laboratorio identificó nombres y números de cédula como los datos que pudieron quedar expuestos. El comunicado citado no especifica cuántas personas se vieron afectadas.',
+    alcance: 'La investigación del laboratorio no encontró indicios de acceso a resultados de pruebas, historiales clínicos, otra información médica o datos financieros. El 30 de septiembre, el laboratorio anunció en Instagram que todas sus sucursales atendían en horario regular.',
+    fuentes: [
+      { titulo: 'Devel Group · Confirmación del laboratorio y alcance del acceso a datos', url: 'https://devel.group/blog/laboratorio-clinico-fernandez-confirma-incidente-informatico-que-afecto-temporalmente-sus-operaciones-en-panama/' },
+      { titulo: 'Laboratorio Clínico Fernández en Instagram · Atención en las sucursales el 30 de septiembre', url: 'https://www.instagram.com/p/Dd6tICfx0ae/' },
     ],
   },
   {
@@ -63,9 +83,10 @@ const registro: Caso[] = [
     datos: 'La AIG confirmó que terceros extrajeron información de usuarios. En declaraciones recogidas por ECO TV, su administrador precisó que se comprometieron credenciales de usuarios externos que envían reportes a través de la plataforma.',
     alcance: 'La UAF indicó que sus verificaciones iniciales no mostraban daños a la información que administra. Según la AIG, la separación entre sistemas impidió el acceso a los datos financieros.',
     fuentes: [
+      { titulo: 'Unidad de Análisis Financiero · Comunicado inicial sobre el incidente', url: 'https://www.uaf.gob.pa/comunicado-2/' },
       { titulo: 'La Estrella de Panamá · Declaraciones del administrador de la AIG', url: 'https://www.laestrella.com.pa/amp/economia/golpe-cibernetico-en-el-registro-de-beneficiarios-finales-y-la-uaf-aig-aclara-impacto-BI23812993' },
       { titulo: 'ECO TV · Aclaración de la AIG sobre las credenciales afectadas', url: 'https://www.ecotvpanama.com/aig-advierte-aumento-300-ciberataques-y-refuerza-la-seguridad-del-estado-n6084558' },
-      { titulo: 'Nexo · Cronología de incidentes en Panamá', url: 'https://nexo.la/hackeos-2026-panama-mundo/' },
+      { titulo: 'Dumas Informa en Instagram · Primer aviso de la UAF', url: 'https://www.instagram.com/reel/DaOvE1oReMq/' },
     ],
   },
   {
@@ -81,6 +102,7 @@ const registro: Caso[] = [
     alcance: 'La empresa informó que contrató especialistas para investigar el incidente y reforzar sus sistemas. Las fuentes citadas no precisan el número de clientes afectados.',
     fuentes: [
       { titulo: 'La Prensa · Comunicado de Almacenes Titán', url: 'https://www.prensa.com/economia/se-registra-un-nuevo-ataque-cibernetico-ahora-fue-un-almacen/' },
+      { titulo: 'PNN Panamá en Instagram · Datos señalados en el aviso a clientes', url: 'https://www.instagram.com/reel/DXJ18LCEq6Y/' },
       { titulo: 'Nexo · Cronología de incidentes en Panamá', url: 'https://nexo.la/hackeos-2026-panama-mundo/' },
     ],
   },
