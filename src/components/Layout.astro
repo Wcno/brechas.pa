@@ -2,11 +2,12 @@
 import '../styles/global.css'
 import Huella from './Huella.astro'
 import Icon from './Icon.astro'
-import { fechaLarga, revision } from '../data/registro'
+import { fechaCorta, revision } from '../data/registro'
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props
 const portada = Astro.url.pathname === '/'
+const criterios = Astro.url.pathname.startsWith('/criterios')
 ---
 <!doctype html>
 <html lang="es-PA">
@@ -20,15 +21,12 @@ const portada = Astro.url.pathname === '/'
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="frame">
-      {portada ? (
-        <div class="update"><i></i>Revisión del {fechaLarga(revision)}</div>
-      ) : (
-        <a class="brand" href="/"><Huella width={27} height={29} />brechas.pa</a>
-      )}
+      <a class="brand" href="/"><Huella width={33} height={36} />brechas.pa</a>
       <nav aria-label="Principal">
-        <a class="action" href="/#registro">Brechas</a>
-        <a class="action" href="/criterios/">Criterios</a>
+        <a class="action" href="/" aria-current={portada ? 'page' : undefined}>Registro</a>
+        <a class="action" href="/criterios/" aria-current={criterios ? 'page' : undefined}>Criterios</a>
       </nav>
+      <span class="update">Revisión del <time datetime={revision}>{fechaCorta(revision)}</time></span>
     </header>
     <main id="contenido" class="frame">
       {!portada && <a class="back" href="/#registro"><Icon name="back" />Volver al registro</a>}
@@ -36,8 +34,8 @@ const portada = Astro.url.pathname === '/'
     </main>
     <footer>
       <div class="frame">
-        <span>Proyecto independiente basado en <a href="https://github.com/midudev/brechas.es">brechas.es</a></span>
-        <a href="https://github.com/Wcno/brechas.pa">Código en GitHub</a>
+        <span>© 2026 brechas.pa</span>
+        <a href="/criterios/">Cómo verificamos los casos</a>
       </div>
     </footer>
   </body>

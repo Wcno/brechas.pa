@@ -1,4 +1,4 @@
-export const revision = '2026-12-20'
+export const revision = '2026-12-21'
 
 export interface Caso {
   id: string
@@ -8,6 +8,7 @@ export interface Caso {
   siglas?: string
   sector: 'Público' | 'Privado'
   fecha: string
+  etiquetas: string[]
   resumen: string
   hechos: string
   datos: string
@@ -24,6 +25,7 @@ const registro: Caso[] = [
     siglas: 'MINSA',
     sector: 'Público',
     fecha: '2026-12-09',
+    etiquetas: ['Identidad', 'Contacto', 'Dirección', 'Vacunación'],
     resumen: 'Acceso a datos personales y registros de vacunación.',
     hechos: 'El 9 de diciembre, el MINSA confirmó que terceros accedieron sin autorización a servidores de vigilancia epidemiológica y del Registro de Vacunación. La Autoridad Nacional para la Innovación Gubernamental (AIG) dio la alerta.',
     datos: 'El aviso menciona nombres, cédulas, fechas de nacimiento, direcciones, teléfonos, correos electrónicos e historiales de vacunación. También identifica información de usuarios internos del MINSA.',
@@ -43,6 +45,7 @@ const registro: Caso[] = [
     nombre: 'Do it Center',
     sector: 'Privado',
     fecha: '2026-11-13',
+    etiquetas: ['Nombres', 'Datos de tarjetas de crédito'],
     resumen: 'Exposición de información de clientes en una base de datos.',
     hechos: 'El 6 de noviembre, Do it Center detectó indicios de acceso sin autorización a una base de datos. El 13 de noviembre comunicó por correo a parte de sus clientes que el incidente comprometió la confidencialidad de su información.',
     datos: 'El aviso citado por Nexo confirma la pérdida de confidencialidad de información de clientes. Demóstenes García indicó en Instagram que el aviso mencionaba nombres, apellidos y datos de tarjetas de crédito. En una segunda publicación, explicó que la empresa vinculó el incidente con compras en su tienda en línea.',
@@ -61,6 +64,7 @@ const registro: Caso[] = [
     nombre: 'Laboratorio Clínico Fernández',
     sector: 'Privado',
     fecha: '2026-09-29',
+    etiquetas: ['Nombres', 'Cédulas'],
     resumen: 'Acceso a nombres y números de cédula de pacientes.',
     hechos: 'El laboratorio suspendió temporalmente sus sistemas y la atención presencial mientras investigaba un incidente informático. El 29 de septiembre, Devel Group publicó detalles del comunicado en el que el laboratorio confirmó que terceros accedieron sin autorización a información de un grupo de pacientes.',
     datos: 'El laboratorio identificó nombres y números de cédula como los datos que pudieron quedar expuestos. El comunicado citado no especifica cuántas personas se vieron afectadas.',
@@ -78,6 +82,7 @@ const registro: Caso[] = [
     siglas: 'UAF',
     sector: 'Público',
     fecha: '2026-07-03',
+    etiquetas: ['Credenciales de usuarios externos'],
     resumen: 'Extracción de datos de usuarios de una plataforma de la UAF.',
     hechos: 'La UAF informó de un incidente el 30 de junio y suspendió temporalmente sus plataformas. El 3 de julio, La Estrella de Panamá publicó la confirmación del administrador de la Autoridad Nacional para la Innovación Gubernamental (AIG).',
     datos: 'La AIG confirmó que terceros extrajeron información de usuarios. En declaraciones recogidas por ECO TV, su administrador precisó que se comprometieron credenciales de usuarios externos que envían reportes a través de la plataforma.',
@@ -96,6 +101,7 @@ const registro: Caso[] = [
     nombre: 'Almacenes Titán',
     sector: 'Privado',
     fecha: '2026-04-15',
+    etiquetas: ['Nombres', 'Cédulas', 'Correo electrónico', 'Celular'],
     resumen: 'Acceso a nombres, cédulas y datos de contacto de clientes.',
     hechos: 'Almacenes Titán detectó el acceso a su base de datos el 11 de abril. La Prensa publicó el 15 de abril los detalles del comunicado en el que la empresa confirmó la brecha.',
     datos: 'Quedaron comprometidos nombres, números de cédula, direcciones de correo electrónico y números de celular de clientes.',

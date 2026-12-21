@@ -12,14 +12,15 @@ const { caso } = Astro.props
   <article>
     <h1>{caso.nombre}{caso.siglas && ' (' + caso.siglas + ')'}</h1>
     <p class="meta">Sector {caso.sector.toLowerCase()} · Confirmación pública del <time datetime={caso.fecha}>{fechaLarga(caso.fecha)}</time></p>
+    <p class="summary">{caso.resumen}</p>
     <h2>Qué ocurrió</h2>
     <p>{caso.hechos}</p>
-    <h2>Qué datos quedaron expuestos</h2>
+    <h2>Datos afectados</h2>
     <p>{caso.datos}</p>
     <h2>Alcance conocido</h2>
     <p>{caso.alcance}</p>
     <h2>Fuentes públicas</h2>
-    <ul>
+    <ul class="sources">
       {caso.fuentes.map(f => <li><a href={f.url}>{f.titulo}<span class="externo"></span></a></li>)}
     </ul>
   </article>

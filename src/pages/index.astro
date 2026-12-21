@@ -1,42 +1,47 @@
 ---
 import Layout from '../components/Layout.astro'
-import Huella from '../components/Huella.astro'
 import Icon from '../components/Icon.astro'
 import '../styles/portada.css'
 import { casos, fechaCorta } from '../data/registro'
 ---
 <Layout title="Brechas de seguridad en Panamá en 2026" description="Consulta las brechas confirmadas en Panamá durante 2026, qué información quedó expuesta y las fuentes de cada caso.">
   <section class="intro">
-    <Huella />
-    <h1>brechas.pa <span>Registro público de brechas de seguridad confirmadas en Panamá en 2026</span></h1>
-    <a class="manifest" href="/criterios/">Cómo verificamos los casos <Icon name="arrow" size={17} /></a>
+    <h1>Brechas de datos en <em>Panamá</em></h1>
+    <p>Consulta qué información quedó expuesta en 2026 y quién confirmó cada caso.</p>
   </section>
   <section id="registro" aria-labelledby="titulo">
     <div class="heading">
-      <h2 id="titulo">Brechas verificadas <span id="total" aria-live="polite">{casos.length}</span></h2>
-      <a href="/datos/registro.json" download="brechas-pa-2026.json">Descargar JSON <Icon name="down" size={16} /></a>
+      <h2 id="titulo">Verificadas <span id="total" aria-live="polite">{casos.length}</span></h2>
+      <a href="/criterios/#otros-avisos">Otros avisos <Icon name="arrow" /></a>
+      <a class="download" href="/datos/registro.json" download="brechas-pa-2026.json" aria-label="Descargar registro completo en JSON"><Icon name="down" /> <span>Descargar </span>JSON</a>
     </div>
     <div class="filters" role="search" hidden>
       <label>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6" />
         </svg>
-        <input type="search" aria-label="Buscar por entidad o dato" placeholder="Buscar por entidad o dato expuesto" />
+        <input type="search" aria-label="Buscar por entidad o dato" placeholder="Buscar por entidad o dato" />
       </label>
       <select aria-label="Sector">
         <option value="">Todos los sectores</option>
         <option value="Público">Sector público</option>
         <option value="Privado">Sector privado</option>
       </select>
+      <select aria-label="Ordenar por">
+        <option value="recientes">Más recientes</option>
+        <option value="antiguas">Más antiguas</option>
+        <option value="nombre">Entidad A–Z</option>
+      </select>
     </div>
+    <div class="labels" aria-hidden="true"><span>Entidad y datos expuestos</span><span>Sector</span><span>Confirmación</span></div>
     <ul class="list">
       {casos.map(caso => (
-        <li data-sector={caso.sector} data-busqueda={[caso.nombre, caso.siglas, caso.resumen, caso.datos].join(' ')}>
+        <li data-sector={caso.sector} data-busqueda={[caso.nombre, caso.siglas, caso.resumen, caso.datos, caso.etiquetas.join(' ')].join(' ')}>
           <a class="row" href={'/brecha/' + caso.id + '/'}>
             <span class="mark"><Icon name={caso.sector === 'Público' ? 'publica' : 'sector'} size={23} /></span>
-            <div>
+            <div class="info">
               <h3>{caso.nombre}{caso.siglas && ' (' + caso.siglas + ')'}</h3>
-              <p>{caso.resumen}</p>
+              <p>{caso.etiquetas.join(' · ')}</p>
             </div>
             <span class="sector">{caso.sector}</span>
             <time datetime={caso.fecha}>{fechaCorta(caso.fecha)}</time>
@@ -49,14 +54,15 @@ import { casos, fechaCorta } from '../data/registro'
       <p>No hay casos que coincidan con tu búsqueda.</p>
       <button type="button">Ver todos los casos</button>
     </div>
-    <p class="note">Las fechas corresponden al aviso o a la publicación que confirma cada caso. El registro puede estar incompleto. <a href="/criterios/#otros-avisos">Ver otros avisos revisados</a></p>
+    <p class="note">Las fechas indican cuándo se confirmó cada brecha públicamente. El registro puede estar incompleto.</p>
   </section>
 </Layout>
 <script>
   const filtros = document.querySelector<HTMLElement>('.filters')!
   const buscador = filtros.querySelector('input')!
-  const sector = filtros.querySelector('select')!
-  const filas = document.querySelectorAll<HTMLElement>('[data-busqueda]')
+  const [sector, orden] = filtros.querySelectorAll('select')
+  const lista = document.querySelector<HTMLUListElement>('.list')!
+  const filas = Array.from(lista.querySelectorAll('li'))
   const vacio = document.querySelector<HTMLElement>('.empty')!
   const total = document.querySelector('#total')!
   const normalizar = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -71,14 +77,23 @@ import { casos, fechaCorta } from '../data/registro'
     }
     total.textContent = String(visibles)
     vacio.hidden = visibles !== 0
+    document.querySelector<HTMLElement>('.labels')!.hidden = !visibles
+  }
+  function ordenar() {
+    const copia = filas.slice()
+    if (orden.value === 'antiguas') copia.reverse()
+    if (orden.value === 'nombre') copia.sort((a,b) =>
+      a.querySelector('h3')!.textContent!.localeCompare(b.querySelector('h3')!.textContent!, 'es'))
+    lista.append(...copia)
   }
   filtros.hidden = false
   buscador.addEventListener('input', filtrar)
   sector.addEventListener('change', filtrar)
+  orden.addEventListener('change', ordenar)
   vacio.querySelector('button')!.addEventListener('click', () => {
     buscador.value = sector.value = ''
     filtrar()
     buscador.focus()
   })
-  window.addEventListener('pageshow', filtrar)
+  window.addEventListener('pageshow', () => { ordenar(); filtrar() })
 </script>
