@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { casos, revision } from '../src/data/registro.ts'
+import { casos, revision, entradas, avisos, estados } from '../src/data/registro.ts'
 
 test('el registro tiene rutas únicas y está ordenado por aviso descendente', () => {
   assert.ok(casos.length > 0)
@@ -26,3 +26,15 @@ for (const caso of casos) {
     }
   })
 }
+
+test('los avisos tienen estado propio y fuentes, sin duplicar las brechas', () => {
+  assert.equal(entradas.length, casos.length + avisos.length)
+  assert.equal(new Set(entradas.map(e => e.id)).size, entradas.length)
+  assert.deepEqual(entradas.map(e => e.fecha), entradas.map(e => e.fecha).sort().reverse())
+  for (const aviso of avisos) {
+    assert.notEqual(aviso.estado, 'verificado')
+    assert.ok(Object.hasOwn(estados, aviso.estado))
+    assert.ok(aviso.fecha.startsWith('2026-') && aviso.fecha <= revision)
+    assert.ok(aviso.fuentes.length && aviso.fuentes.every(f => f.titulo && new URL(f.url).protocol === 'https:'))
+  }
+})

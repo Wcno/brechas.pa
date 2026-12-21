@@ -2,17 +2,17 @@
 import Layout from '../components/Layout.astro'
 import Icon from '../components/Icon.astro'
 import '../styles/portada.css'
-import { casos, fechaCorta } from '../data/registro'
+import { casos, avisos, entradas, estados, fechaCorta } from '../data/registro'
 ---
 <Layout title="Brechas de seguridad en Panamá en 2026" description="Consulta las brechas confirmadas en Panamá durante 2026, qué información quedó expuesta y las fuentes de cada caso.">
   <section class="intro">
-    <h1>Brechas de datos en <em>Panamá</em></h1>
-    <p>Consulta qué información quedó expuesta en 2026 y quién confirmó cada caso.</p>
+    <h1>Brechas y avisos en <em>Panamá</em></h1>
+    <p>{casos.length} brechas verificadas y {avisos.length} avisos adicionales en 2026. <a href="/criterios/#otros-avisos">Qué significa cada estado</a></p>
   </section>
   <section id="registro" aria-labelledby="titulo">
     <div class="heading">
-      <h2 id="titulo">Verificadas <span id="total" aria-live="polite">{casos.length}</span></h2>
-      <a href="/criterios/#otros-avisos">Otros avisos <Icon name="arrow" /></a>
+      <h2 id="titulo">Registros <span id="total" aria-live="polite">{entradas.length}</span></h2>
+
       <a class="download" href="/datos/registro.json" download="brechas-pa-2026.json" aria-label="Descargar registro completo en JSON"><Icon name="down" /> <span>Descargar </span>JSON</a>
     </div>
     <div class="filters" role="search" hidden>
@@ -22,6 +22,13 @@ import { casos, fechaCorta } from '../data/registro'
         </svg>
         <input type="search" aria-label="Buscar por entidad o dato" placeholder="Buscar por entidad o dato" />
       </label>
+      <select aria-label="Estado">
+        <option value="">Todos los estados</option>
+        <option value="avisos">Otros avisos ({avisos.length})</option>
+        {Object.entries(estados).map(([id, nombre]) => (
+          <option value={id}>{nombre} ({entradas.filter(e => e.estado === id).length})</option>
+        ))}
+      </select>
       <select aria-label="Sector">
         <option value="">Todos los sectores</option>
         <option value="Público">Sector público</option>
@@ -33,16 +40,17 @@ import { casos, fechaCorta } from '../data/registro'
         <option value="nombre">Entidad A–Z</option>
       </select>
     </div>
-    <div class="labels" aria-hidden="true"><span>Entidad y datos expuestos</span><span>Sector</span><span>Confirmación</span></div>
+    <div class="labels" aria-hidden="true"><span>Entidad y detalle</span><span>Estado</span><span>Sector</span><span>Fecha</span></div>
     <ul class="list">
-      {casos.map(caso => (
-        <li data-sector={caso.sector} data-busqueda={[caso.nombre, caso.siglas, caso.resumen, caso.datos, caso.etiquetas.join(' ')].join(' ')}>
-          <a class="row" href={'/brecha/' + caso.id + '/'}>
+      {entradas.map(caso => (
+        <li data-estado={caso.estado} data-sector={caso.sector} data-busqueda={[caso.nombre, caso.siglas, caso.resumen, estados[caso.estado], caso.estado === 'verificado' ? caso.datos + ' ' + caso.etiquetas.join(' ') : caso.hechos].join(' ')}>
+          <a class="row" href={(caso.estado === 'verificado' ? '/brecha/' : '/aviso/') + caso.id + '/'}>
             <span class="mark"><Icon name={caso.sector === 'Público' ? 'publica' : 'sector'} size={23} /></span>
             <div class="info">
               <h3>{caso.nombre}{caso.siglas && ' (' + caso.siglas + ')'}</h3>
-              <p>{caso.etiquetas.join(' · ')}</p>
+              <p>{caso.estado === 'verificado' ? caso.etiquetas.join(' · ') : caso.resumen}</p>
             </div>
+            <span class="status">{estados[caso.estado]}</span>
             <span class="sector">{caso.sector}</span>
             <time datetime={caso.fecha}>{fechaCorta(caso.fecha)}</time>
             <Icon name="arrow" />
@@ -54,13 +62,13 @@ import { casos, fechaCorta } from '../data/registro'
       <p>No hay casos que coincidan con tu búsqueda.</p>
       <button type="button">Ver todos los casos</button>
     </div>
-    <p class="note">Las fechas indican cuándo se confirmó cada brecha públicamente. El registro puede estar incompleto.</p>
+    <p class="note">Las fechas corresponden al aviso o a la publicación citada. El registro puede estar incompleto.</p>
   </section>
 </Layout>
 <script>
   const filtros = document.querySelector<HTMLElement>('.filters')!
   const buscador = filtros.querySelector('input')!
-  const [sector, orden] = filtros.querySelectorAll('select')
+  const [estado, sector, orden] = filtros.querySelectorAll('select')
   const lista = document.querySelector<HTMLUListElement>('.list')!
   const filas = Array.from(lista.querySelectorAll('li'))
   const vacio = document.querySelector<HTMLElement>('.empty')!
@@ -71,7 +79,9 @@ import { casos, fechaCorta } from '../data/registro'
     let visibles = 0
     for (const fila of filas) {
       const texto = normalizar(fila.dataset.busqueda!)
-      fila.hidden = (sector.value !== '' && sector.value !== fila.dataset.sector)
+      const coincide = estado.value === 'avisos' ? fila.dataset.estado !== 'verificado'
+        : !estado.value || estado.value === fila.dataset.estado
+      fila.hidden = !coincide || (sector.value !== '' && sector.value !== fila.dataset.sector)
         || !palabras.every(p => texto.includes(p))
       if (!fila.hidden) visibles++
     }
@@ -88,10 +98,11 @@ import { casos, fechaCorta } from '../data/registro'
   }
   filtros.hidden = false
   buscador.addEventListener('input', filtrar)
+  estado.addEventListener('change', filtrar)
   sector.addEventListener('change', filtrar)
   orden.addEventListener('change', ordenar)
   vacio.querySelector('button')!.addEventListener('click', () => {
-    buscador.value = sector.value = ''
+    buscador.value = estado.value = sector.value = ''
     filtrar()
     buscador.focus()
   })

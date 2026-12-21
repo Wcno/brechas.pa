@@ -21,7 +21,7 @@
 .heading .download { margin-left: auto; font-size: 14px; gap: 4px; }
 .filters {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(210px,1fr) 215px 185px 160px;
   gap: 12px;
   margin: 22px 0;
 }
@@ -49,7 +49,7 @@
 .list { margin: 0; padding: 0; list-style: none; }
 .row, .labels {
   display: grid;
-  grid-template-columns: 44px 1fr 105px 116px 22px;
+  grid-template-columns: 44px 1fr 184px 75px 110px 22px;
   gap: 16px;
   align-items: center;
   padding: 20px 16px;
@@ -69,7 +69,7 @@
 .row:hover, .row:focus-visible { color: #164892; background: #f6f9fd; }
 .empty { padding: 40px 0; text-align: center; }
 .empty button { min-height: 44px; color: #164892; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 760px) {
+@media (max-width: 930px) {
   .intro { padding: 24px 0; }
   .intro h1 { font-size: clamp(37px, 10.5vw, 52px); }
   .intro p { font-size: 16px; }
@@ -78,13 +78,16 @@
   .heading .download { font-size: 13px; }
   .heading .download span, .heading a:not(.download) .ic, .labels { display: none; }
   .filters { grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
-  .filters label { grid-column: span 2; }
+  .filters label, .filters select:first-of-type { grid-column: span 2; }
   .filters input { font-size: 16px; }
   .filters select { height: 44px; padding: 0 6px; font-size: 14px; }
   .list { border-top: 1px solid var(--line); }
   .row { grid-template-columns: 36px auto 1fr 18px; gap: 7px 10px; padding: 18px 0; }
-  .mark { width: 36px; height: 36px; align-self: start; grid-row: span 2; }
+  .mark { width: 36px; height: 36px; align-self: start; grid-row: span 3; }
   .info { grid-column: 2/4; }
+  .status { grid-column: 2/4; grid-row: 2; }
+  .sector { grid-column: 2; grid-row: 3; }
+  .row time { grid-column: 3; grid-row: 3; }
   .row h3 { font-size: 16px; }
   .row p { font-size: 14px; line-height: 1.45; }
   .row .ic { grid-column: 4; grid-row: 1; width: 18px; }
@@ -97,4 +100,23 @@
   .heading { gap: 9px; }
   .heading h2, .heading a { font-size: 13px; }
   .heading .download .ic { display: none; }
+}
+
+.intro a { color: #164892; }
+.status {
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #344960;
+  background: #eef1f5;
+}
+[data-estado="verificado"] .status { color: #126048; background: #e1f5ee; }
+[data-estado="incidente"] .status { color: #194e92; background: #e7f0fc; }
+[data-estado="investigacion"] .status,
+[data-estado="sin-confirmar"] .status { color: #804807; background: #fff0d6; }
+[data-estado="intento"] .status { color: #644093; background: #f2eafb; }
+@media (min-width: 931px) {
+  .filters select { padding-right: 6px; }
 }

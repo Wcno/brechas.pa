@@ -11,7 +11,7 @@ const { caso } = Astro.props
 <Layout title={caso.nombre + ' · ' + fechaLarga(caso.fecha)} description={caso.resumen}>
   <article>
     <h1>{caso.nombre}{caso.siglas && ' (' + caso.siglas + ')'}</h1>
-    <p class="meta">Sector {caso.sector.toLowerCase()} · Confirmación pública del <time datetime={caso.fecha}>{fechaLarga(caso.fecha)}</time></p>
+    <p class="meta">Brecha verificada · Sector {caso.sector.toLowerCase()} · Confirmación pública del <time datetime={caso.fecha}>{fechaLarga(caso.fecha)}</time></p>
     <p class="summary">{caso.resumen}</p>
     <h2>Qué ocurrió</h2>
     <p>{caso.hechos}</p>

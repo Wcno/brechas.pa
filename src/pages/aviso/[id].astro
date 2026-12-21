@@ -1,0 +1,24 @@
+---
+import Layout from '../../components/Layout.astro'
+import { avisos, estados, fechaLarga, type Aviso } from '../../data/registro'
+
+export function getStaticPaths() {
+  return avisos.map(aviso => ({ params: { id: aviso.id }, props: { aviso } }))
+}
+interface Props { aviso: Aviso }
+const { aviso } = Astro.props
+---
+<Layout title={aviso.nombre + ' · ' + fechaLarga(aviso.fecha)} description={aviso.resumen}>
+  <article>
+    <h1>{aviso.nombre}</h1>
+    <p class="meta"><strong>{estados[aviso.estado]}</strong> · <time datetime={aviso.fecha}>{fechaLarga(aviso.fecha)}</time></p>
+    <p class="summary">{aviso.resumen}</p>
+    <h2>Qué se sabe</h2>
+    <p>{aviso.hechos}</p>
+    <p>Las fuentes citadas no confirman una exposición de datos personales en 2026. Este aviso queda fuera del conteo de <a href="/criterios/#otros-avisos">brechas verificadas</a>.</p>
+    <h2>Fuentes públicas</h2>
+    <ul class="sources">
+      {aviso.fuentes.map(f => <li><a href={f.url}>{f.titulo}<span class="externo"></span></a></li>)}
+    </ul>
+  </article>
+</Layout>

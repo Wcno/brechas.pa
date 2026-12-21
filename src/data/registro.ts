@@ -114,6 +114,172 @@ const registro: Caso[] = [
   },
 ]
 
+export const estados = {
+  verificado: 'Brecha verificada',
+  incidente: 'Incidente confirmado',
+  investigacion: 'En investigación',
+  'sin-confirmar': 'Sin confirmar',
+  descartado: 'Ataque descartado',
+  intento: 'Intento de ataque',
+} as const
+
+export type Aviso = Omit<Caso, 'estado' | 'etiquetas' | 'datos' | 'alcance'> & {
+  estado: Exclude<keyof typeof estados, 'verificado'>
+}
+
+export const avisos: Aviso[] = [
+  {
+    "id": "metro-2026-08-01",
+    "pais": "PA",
+    "estado": "incidente",
+    "nombre": "Metro de Panamá",
+    "sector": "Público",
+    "fecha": "2026-08-01",
+    "resumen": "Incidente en la infraestructura tecnológica.",
+    "hechos": "El Metro informó en X de un incidente en parte de su infraestructura tecnológica. No precisó qué información pudo verse afectada.",
+    "fuentes": [
+      {
+        "titulo": "Metro de Panamá en X",
+        "url": "https://x.com/elmetrodepanama/status/2083669317007126677"
+      }
+    ]
+  },
+  {
+    "id": "proveedor-estatal-2026-07-05",
+    "pais": "PA",
+    "estado": "sin-confirmar",
+    "nombre": "Tocumen, UMIP, Pasaportes y ARAP",
+    "sector": "Público",
+    "fecha": "2026-07-05",
+    "resumen": "Documentos vinculados a un posible incidente de 2024.",
+    "hechos": "El análisis preliminar de la AIG relacionó la alerta sobre documentos de las cuatro entidades con un incidente de un proveedor en 2024. Tocumen y la UMIP descartaron una vulneración de sus sistemas.",
+    "fuentes": [
+      {
+        "titulo": "La Prensa · Análisis de la AIG",
+        "url": "https://www.prensa.com/economia/alertan-sobre-presunta-filtracion-de-documentos-de-entidades-publicas-debido-a-ciberataque/"
+      },
+      {
+        "titulo": "La Estrella · Aclaraciones de Tocumen y la UMIP",
+        "url": "https://www.laestrella.com.pa/panama/nacional/tocumen-y-la-umip-desmienten-rumores-sobre-presunta-filtracion-de-datos-GM23851070"
+      }
+    ]
+  },
+  {
+    "id": "beneficiarios-finales-2026-07-02",
+    "pais": "PA",
+    "estado": "descartado",
+    "nombre": "Registro de Beneficiarios Finales",
+    "sector": "Público",
+    "fecha": "2026-07-02",
+    "resumen": "Suspensión preventiva del acceso al registro.",
+    "hechos": "La Superintendencia de Sujetos no Financieros suspendió el acceso de forma preventiva. La AIG descartó un ciberataque tras revisar la alerta.",
+    "fuentes": [
+      {
+        "titulo": "La Estrella · Resultado de la revisión técnica",
+        "url": "https://www.laestrella.com.pa/amp/economia/golpe-cibernetico-en-el-registro-de-beneficiarios-finales-y-la-uaf-aig-aclara-impacto-BI23812993"
+      }
+    ]
+  },
+  {
+    "id": "contraloria-2026-05-03",
+    "pais": "PA",
+    "estado": "incidente",
+    "nombre": "Contraloría General",
+    "sector": "Público",
+    "fecha": "2026-05-03",
+    "resumen": "Eliminación de publicaciones en Instagram.",
+    "hechos": "La Contraloría comunicó un segundo incidente en Instagram. Terceros eliminaron las publicaciones de la cuenta, según el comunicado recogido por TVN.",
+    "fuentes": [
+      {
+        "titulo": "Contraloría en X",
+        "url": "https://x.com/ContraloriaPma/status/2051012191894024507"
+      },
+      {
+        "titulo": "TVN Noticias · Eliminación de publicaciones",
+        "url": "https://www.tvn-2.com/nacionales/hackean-cuenta-instagram-contraloria-eliminan-publicaciones_1_2239240.html"
+      }
+    ]
+  },
+  {
+    "id": "panama-emprende-2026-04-25",
+    "pais": "PA",
+    "estado": "incidente",
+    "nombre": "Panamá Emprende",
+    "sector": "Público",
+    "fecha": "2026-04-25",
+    "resumen": "Posible exposición de información comercial pública.",
+    "hechos": "La AIG confirmó el incidente a La Prensa. Describió como pública y desactualizada la información que pudo quedar expuesta, entre ella nombres de empresas y avisos de operación.",
+    "fuentes": [
+      {
+        "titulo": "La Prensa · Declaraciones de la AIG",
+        "url": "https://www.prensa.com/economia/panama-emprende-sufre-ataque-cibernetico-mici-y-la-aig-investigan/"
+      }
+    ]
+  },
+  {
+    "id": "css-2026-04-18",
+    "pais": "PA",
+    "estado": "investigacion",
+    "nombre": "Caja de Seguro Social",
+    "siglas": "CSS",
+    "sector": "Público",
+    "fecha": "2026-04-18",
+    "resumen": "Ataque a correos institucionales tras la alerta del 27 de marzo.",
+    "hechos": "Tras la alerta de la CSS, la Procuraduría confirmó dos investigaciones por un ataque a correos institucionales. La Estrella de Panamá también informó de denuncias sobre una posible filtración. La Procuraduría no confirmó en ese aviso que se hubieran extraído expedientes de asegurados.",
+    "fuentes": [
+      {
+        "titulo": "CSS en X · Alerta del 27 de marzo",
+        "url": "https://x.com/CSSPanama/status/2037718044982600055"
+      },
+      {
+        "titulo": "Procuraduría en X · Investigaciones del 18 de abril",
+        "url": "https://x.com/PGN_PANAMA/status/2045610616178553261"
+      },
+      {
+        "titulo": "La Estrella en Instagram",
+        "url": "https://www.instagram.com/p/DXSdsr_Dt0p/"
+      }
+    ]
+  },
+  {
+    "id": "contraloria-2026-04-12",
+    "pais": "PA",
+    "estado": "incidente",
+    "nombre": "Contraloría General",
+    "sector": "Público",
+    "fecha": "2026-04-12",
+    "resumen": "Toma de control de la cuenta oficial de Instagram.",
+    "hechos": "La entidad confirmó en X que terceros tomaron el control de su cuenta de Instagram. Panorama Económico informó sobre la aparición de imágenes ajenas a la institución.",
+    "fuentes": [
+      {
+        "titulo": "Contraloría en X",
+        "url": "https://x.com/ContraloriaPma/status/2043511008107376753"
+      },
+      {
+        "titulo": "Panorama Económico en Instagram",
+        "url": "https://www.instagram.com/reel/DXDfrY0jaLo/"
+      }
+    ]
+  },
+  {
+    "id": "empleos-panama-2026-03-25",
+    "pais": "PA",
+    "estado": "intento",
+    "nombre": "Empleos Panamá",
+    "sector": "Público",
+    "fecha": "2026-03-25",
+    "resumen": "Intento de ciberataque y mantenimiento preventivo.",
+    "hechos": "El Ministerio de Trabajo y Desarrollo Laboral informó de un intento de ataque y del mantenimiento preventivo de la plataforma.",
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Trabajo en X",
+        "url": "https://x.com/MitradelPma/status/2036977502569025554"
+      }
+    ]
+  }
+]
+
+export const entradas = [...registro, ...avisos].sort((a,b) => b.fecha.localeCompare(a.fecha))
 export const casos = registro.sort((a, b) => b.fecha.localeCompare(a.fecha))
 
 const corta = new Intl.DateTimeFormat('es-PA', {
