@@ -25,7 +25,7 @@
   display: block;
   margin: auto;
 }
-/* La huella se dibuja una vez al llegar a la portada: primero el rojo exterior, luego el amarillo. */
+/* La huella se dibuja una vez al llegar a la portada: primero el rojo exterior, luego el azul. */
 .intro .huella path:nth-child(2) {
   animation-delay: 0.07s;
 }
@@ -59,10 +59,10 @@
   }
 }
 .intro h1 {
-  font-size: clamp(72px, 8vw, 100px);
+  font-size: clamp(72px, 8vw, 94px);
   font-weight: 450;
   line-height: 1.1;
-  letter-spacing: -0.056em;
+  letter-spacing: -0.04em;
   margin: 4px 0 0;
   color: #101012;
 }
@@ -75,17 +75,7 @@
   letter-spacing: -0.024em;
   text-wrap: balance;
 }
-.todas {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 56px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-}
+
 @media (max-width: 760px) {
   .intro {
     padding: 34px 0 40px;
@@ -95,7 +85,7 @@
     height: 53px;
   }
   .intro h1 {
-    font-size: clamp(55px, 16vw, 76px);
+    font-size: clamp(44px, 15vw, 76px);
     margin: 7px 0 0;
   }
   .intro h1 span {
@@ -106,4 +96,87 @@
   .manifest {
     margin-top: 18px;
   }
+}
+
+#registro { scroll-margin-top: 24px; }
+.heading, .heading a, .filters, .filters label, .mark {
+  display: flex;
+  align-items: center;
+}
+.heading { justify-content: space-between; margin-bottom: 18px; }
+.heading h2 { font-size: 30px; }
+#total { color: var(--muted); font: 400 16px var(--sans); margin-left: 5px; }
+.heading a {
+  gap: 5px;
+  padding: 8px 0;
+  font-size: 14px;
+  text-decoration: none;
+}
+.filters { gap: 12px; padding-bottom: 20px; }
+.filters label, .filters select {
+  height: 46px;
+  padding-inline: 14px;
+  border: 1px solid #cecfd2;
+  border-radius: 8px;
+}
+.filters label { flex: 1; gap: 10px; color: var(--muted); }
+.filters input {
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  color: var(--ink);
+  caret-color: #164892;
+  background: transparent;
+}
+.filters input::placeholder { color: var(--muted); opacity: 1; }
+.filters label:focus-within { outline: 2px solid #164892; outline-offset: 2px; }
+.filters input:focus { outline: none; }
+.filters select { cursor: pointer; padding-right: 28px; }
+.list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.row {
+  display: grid;
+  grid-template-columns: 44px 1fr 80px 110px 20px;
+  gap: 18px;
+  align-items: center;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.mark { width: 44px; height: 44px; justify-content: center; color: #174884; background: #edf3fa; border-radius: 50%; }
+[data-sector="Privado"] .mark { color: #a12626; background: #fcf0ee; }
+.row h3 { font: 600 18px/1.35 var(--sans); letter-spacing: -0.025em; }
+.row p { margin-top: 3px; color: var(--muted); }
+.row time, .sector { font-size: 14px; color: var(--muted); }
+.row time { font-variant-numeric: tabular-nums; text-align: right; }
+.row .ic { transition: transform 150ms var(--ease-out); }
+.row:hover .ic { transform: translateX(3px); }
+.empty { padding: 40px 0; text-align: center; }
+.empty button { margin-top: 8px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .intro { padding: 16px 0 40px; }
+  .heading h2 { font-size: 23px; }
+  .heading a { font-size: 13px; }
+  .filters { flex-wrap: wrap; gap: 8px; padding-bottom: 14px; }
+  .filters label { flex-basis: 300px; }
+  .filters select { flex-grow: 1; }
+  .filters input, .filters select { font-size: 16px; }
+  .row { grid-template-columns: 36px 1fr 18px; gap: 5px 11px; align-items: start; padding: 18px 0; }
+  .mark { width: 36px; height: 36px; grid-row: 1 / 3; }
+  .row h3 { font-size: 16px; }
+  .row p { font-size: 14px; line-height: 1.4; }
+  .row .ic { grid-column: 3; grid-row: 1; }
+  .row time { text-align: left; grid-column: 2; font-size: 13px; }
+  .sector { display: none; }
+}
+@media (max-width: 420px) {
+  .heading { flex-wrap: wrap; margin-bottom: 10px; }
+  .heading h2 { font-size: 21px; }
+  .heading a { font-size: 12px; gap: 1px; }
+  #total { font-size: 14px; margin-left: 2px; }
+  .filters label { padding-inline: 10px; gap: 6px; }
+  .filters input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row:hover .ic { transform: none; }
 }

@@ -1,9 +1,6 @@
 ---
 import { trazosHuella } from '../data/iconos'
 
-// La misma huella que public/huella.svg, en línea para poder animar sus trazos: al pasar el
-// ratón, sus anillos se separan del núcleo (estilos en global.css). Si cambias el logo, cambia
-// los dos.
 interface Props {
   width?: number
   height?: number
@@ -25,8 +22,8 @@ const { width = 62, height = 66, id } = Astro.props
   stroke-width="3.6"
 >
   <g {id} transform="rotate(22 36 38)">
-    {trazosHuella.map(({ d, amarillo }) => (
-      <path pathLength="1" class={amarillo ? 'amarillo' : undefined} {d} />
+    {trazosHuella.map(({ d, azul }) => (
+      <path pathLength="1" class={azul ? 'azul' : undefined} {d} />
     ))}
   </g>
 </svg>

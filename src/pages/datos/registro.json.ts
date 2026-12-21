@@ -1,8 +1,5 @@
-import { registroCliente } from 'virtual:registro-estatico'
+import { casos, revision } from '../../data/registro'
 
-export const prerender = true
-
-const cuerpo = JSON.stringify(registroCliente)
-
-export const GET = () =>
-  new Response(cuerpo, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
+export function GET() {
+  return Response.json({ revision, casos })
+}

@@ -1,5 +1,5 @@
-# Avisos confidenciales
+# Información sensible
 
-Si conoces una brecha que todavía no se ha hecho pública o has encontrado un problema de seguridad en esta web, usa el [formulario cifrado](https://brechas.es/avisar/).
+Este repositorio y sus propuestas de cambio son públicos. Para corregir una ficha, enlaza únicamente fuentes públicas. No adjuntes bases de datos, muestras filtradas, documentos de identidad ni credenciales.
 
-Evita abrir una incidencia pública con información sensible. Describe el problema sin incluir datos personales, contraseñas, archivos ni muestras de información filtrada. El formulario no solicita datos de contacto y no permite responder al remitente.
+Si detectas una exposición que aún no se ha hecho pública, comunícala a la entidad afectada por un canal oficial y privado. Este sitio no recibe denuncias confidenciales.

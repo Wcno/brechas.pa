@@ -1,66 +1,94 @@
-export const riesgos = ['Muy alto', 'Alto', 'Medio', 'Bajo'] as const
-export type Riesgo = (typeof riesgos)[number]
+export const revision = '2026-12-20'
 
-/** Columnas de la empresa que deciden sus etiquetas. */
-export interface Distintivos {
-  /** Sociedad del IBEX 35: la propia empresa o su matriz. */
-  ibex35: string | null
-  /** 1 si factura más de 1.000 millones de euros al año. */
-  gran_empresa: number
-  /** Empresa pública, organismo público o null si es privada. */
-  publica: 'empresa' | 'organismo' | null
-  /** Administración con menos de la mitad del capital, como «SEPI, 10 %». */
-  participacion_publica: string | null
-}
-export interface Resumen extends Distintivos {
-  empresa: string
-  nombre: string
-  fecha: string
-  riesgo: Riesgo
-  resumen: string
-  titulo: string
-  datos: string
-  /** Día en que hay que volver a mirar el caso, o null si el alcance está claro. */
-  revisar: string | null
-}
-export interface Brecha extends Resumen {
-  hechos: string
-  respuesta: string
-  consejo: string
-  revision: string
-  fuentes: [string, string][]
-}
-export interface Sancion {
-  empresa: string
-  fecha: string
-  autoridad: string
-  /** Una resolución es un procedimiento cuyo resultado no recoge la ficha. */
-  tipo: 'multa' | 'infraccion' | 'apercibimiento' | 'resolucion'
-  /** Multa fijada, en euros, o null si no consta. */
-  importe: number | null
-  /** Lo que se pagó con las reducciones, si consta. */
-  pagado: number | null
-  nota: string | null
-  expediente: string | null
-  url: string | null
-}
-export interface Empresa extends Distintivos {
+export interface Caso {
   id: string
+  pais: 'PA'
+  estado: 'verificado'
   nombre: string
-  brechas: number
-  ultima: string
+  siglas?: string
+  sector: 'Público' | 'Privado'
+  fecha: string
+  resumen: string
+  hechos: string
+  datos: string
+  alcance: string
+  fuentes: { titulo: string; url: string }[]
 }
 
-/** Casos que destaca la portada: los de mayor riesgo entre los más recientes. */
-export const graves = { riesgos: ['Muy alto', 'Alto'], dias: 30, cantidad: 4 } as const
+const registro: Caso[] = [
+  {
+    id: 'minsa-2026-12-09',
+    pais: 'PA',
+    estado: 'verificado',
+    nombre: 'Ministerio de Salud',
+    siglas: 'MINSA',
+    sector: 'Público',
+    fecha: '2026-12-09',
+    resumen: 'Acceso a datos personales y registros de vacunación.',
+    hechos: 'El 9 de diciembre, el MINSA confirmó que terceros accedieron sin autorización a servidores de vigilancia epidemiológica y del Registro de Vacunación. La Autoridad Nacional para la Innovación Gubernamental (AIG) dio la alerta.',
+    datos: 'El aviso menciona nombres, cédulas, fechas de nacimiento, direcciones, teléfonos, correos electrónicos e historiales de vacunación. También identifica información de usuarios internos del MINSA.',
+    alcance: 'El ministerio seguía verificando la cantidad de personas afectadas. Las cifras difundidas en redes y foros quedaron sin confirmar en el comunicado.',
+    fuentes: [
+      { titulo: 'Telemetro · Datos que el MINSA identificó en su comunicado', url: 'https://www.telemetro.com/nacionales/cedulas-telefonos-y-registros-vacunacion-estos-son-los-datos-comprometidos-los-sistemas-del-minsa-n6100971/amp' },
+      { titulo: 'TVN Noticias · Investigación del Ministerio Público', url: 'https://www.tvn-2.com/nacionales/ministerio-publico-investiga-vulneracion-datos-minsa-fernandoboydgalindo_1_2274856.html' },
+    ],
+  },
+  {
+    id: 'do-it-center-2026-11-13',
+    pais: 'PA',
+    estado: 'verificado',
+    nombre: 'Do it Center',
+    sector: 'Privado',
+    fecha: '2026-11-13',
+    resumen: 'Exposición de información de clientes en una base de datos.',
+    hechos: 'El 6 de noviembre, Do it Center detectó indicios de acceso sin autorización a una base de datos. El 13 de noviembre comunicó por correo a parte de sus clientes que el incidente comprometió la confidencialidad de su información.',
+    datos: 'Nexo informó que el aviso se refería a nombres y datos de tarjetas de crédito. Los destinatarios recibieron cuatro dígitos para identificar la tarjeta posiblemente afectada.',
+    alcance: 'El aviso citado no precisa cuántos clientes quedaron afectados. Los cuatro dígitos del aviso no indican qué parte del número de tarjeta pudo quedar expuesta.',
+    fuentes: [
+      { titulo: 'Nexo · Correo de Do it Center a sus clientes', url: 'https://nexo.la/do-it-center-filtracion-datos-tarjetas/' },
+      { titulo: 'Devel Group · Cronología del aviso del 13 de noviembre, sin identificar al comercio', url: 'https://devel.group/blog/brecha-de-datos-confirmada-en-empresa-del-sector-retail-panama/' },
+    ],
+  },
+  {
+    id: 'uaf-2026-07-03',
+    pais: 'PA',
+    estado: 'verificado',
+    nombre: 'Unidad de Análisis Financiero',
+    siglas: 'UAF',
+    sector: 'Público',
+    fecha: '2026-07-03',
+    resumen: 'Extracción de datos de usuarios de una plataforma de la UAF.',
+    hechos: 'La UAF informó de un incidente el 30 de junio y suspendió temporalmente sus plataformas. El 3 de julio, La Estrella de Panamá publicó la confirmación del administrador de la Autoridad Nacional para la Innovación Gubernamental (AIG).',
+    datos: 'La AIG confirmó que terceros extrajeron información de usuarios de uno de los sistemas de la UAF. La declaración no detalla los campos que contenían esos registros.',
+    alcance: 'Según la AIG, la separación entre sistemas impidió que los intrusos llegaran a la base de datos financieros.',
+    fuentes: [
+      { titulo: 'La Estrella de Panamá · Declaraciones del administrador de la AIG', url: 'https://www.laestrella.com.pa/amp/economia/golpe-cibernetico-en-el-registro-de-beneficiarios-finales-y-la-uaf-aig-aclara-impacto-BI23812993' },
+      { titulo: 'Nexo · Cronología de incidentes en Panamá', url: 'https://nexo.la/hackeos-2026-panama-mundo/' },
+    ],
+  },
+  {
+    id: 'titan-2026-04-15',
+    pais: 'PA',
+    estado: 'verificado',
+    nombre: 'Almacenes Titán',
+    sector: 'Privado',
+    fecha: '2026-04-15',
+    resumen: 'Acceso a nombres, cédulas y datos de contacto de clientes.',
+    hechos: 'Almacenes Titán detectó el acceso a su base de datos el 11 de abril. La Prensa publicó el 15 de abril los detalles del comunicado en el que la empresa confirmó la brecha.',
+    datos: 'Quedaron comprometidos nombres, números de cédula, direcciones de correo electrónico y números de celular de clientes.',
+    alcance: 'La empresa informó que contrató especialistas para investigar el incidente y reforzar sus sistemas. Las fuentes citadas no precisan el número de clientes afectados.',
+    fuentes: [
+      { titulo: 'La Prensa · Comunicado de Almacenes Titán', url: 'https://www.prensa.com/economia/se-registra-un-nuevo-ataque-cibernetico-ahora-fue-un-almacen/' },
+      { titulo: 'Nexo · Cronología de incidentes en Panamá', url: 'https://nexo.la/hackeos-2026-panama-mundo/' },
+    ],
+  },
+]
 
-export const slug = (b: Pick<Resumen, 'empresa' | 'fecha'>) => b.empresa + '-' + b.fecha
-export const original = (id: string) => '/logos/' + id + '.png'
-export const miniatura = (id: string) => '/logos/' + id + '.avif'
-// Crear un formateador cuesta más que usarlo, y cada lista escribe cientos de fechas.
-const formato = (month: 'short' | 'long') =>
-  new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', day: 'numeric', month, year: 'numeric' })
-// PURE los deja fuera del JavaScript del buscador, que no escribe fechas.
-const largo = /* @__PURE__ */ formato('long')
-const corto = /* @__PURE__ */ formato('short')
-export const fecha = (iso: string, corta = false) => (corta ? corto : largo).format(new Date(iso))
+export const casos = registro.sort((a, b) => b.fecha.localeCompare(a.fecha))
+
+const corta = new Intl.DateTimeFormat('es-PA', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+})
+const larga = new Intl.DateTimeFormat('es-PA', { dateStyle: 'long', timeZone: 'UTC' })
+export const fechaCorta = (fecha: string) => corta.format(new Date(fecha))
+export const fechaLarga = (fecha: string) => larga.format(new Date(fecha))

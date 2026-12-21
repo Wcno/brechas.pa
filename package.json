@@ -1,33 +1,19 @@
 {
-  "name": "brechas-es",
+  "name": "brechas-pa",
   "type": "module",
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm test && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "format": "bun fmt",
-    "lint": "bun lint",
-    "deploy": "cf deploy",
-    "datos": "node scripts/datos.mjs",
-    "avisos": "node scripts/avisos.mjs",
-    "correo": "node scripts/correo.mjs",
-    "informes": "node scripts/informes.mjs",
-    "test": "node scripts/verificar.mjs",
-    "build:ci": "pnpm test && pnpm check && cf build",
-    "deploy:ci": "cf deploy --prebuilt"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "15.0.0",
-    "@cloudflare/vite-plugin": "2.0.3",
     "astro": "7.5.1"
   },
   "devDependencies": {
     "@astrojs/check": "latest",
-    "@cloudflare/workers-types": "latest",
-    "@napi-rs/canvas": "1.2.1",
-    "cf": "1.1.0",
     "typescript": "^6.0.0"
   },
   "license": "MIT"

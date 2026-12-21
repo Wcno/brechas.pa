@@ -1,140 +1,26 @@
 ---
-import { brechas, origenes } from 'virtual:registro-estatico'
 import Layout from '../../components/Layout.astro'
-import '../../styles/articulo.css'
-import '../../styles/ayuda.css'
-import Etiquetas from '../../components/Etiquetas.astro'
-import Externo from '../../components/Externo.astro'
-import Riesgo from '../../components/Riesgo.astro'
-import Icon from '../../components/Icon.astro'
-import Logo from '../../components/Logo.astro'
-import Mia from '../../components/Mia.astro'
-import Pregunta from '../../components/Pregunta.astro'
-import { claveSector, ruta } from '../../data/filtros'
-import { datosConGuia } from '../../data/guias'
-import { frasePlazo } from '../../data/plazos'
-import { fecha } from '../../data/registro'
-import { descripcionBrecha, tituloBrecha } from '../../data/textos'
-
-export const prerender = true
+import { casos, fechaLarga, type Caso } from '../../data/registro'
 
 export function getStaticPaths() {
-  const totales = new Map<string, number>()
-  for (const b of brechas) totales.set(b.empresa, (totales.get(b.empresa) ?? 0) + 1)
-  return brechas.map((brecha) => ({
-    params: { id: brecha.slug },
-    props: { brecha, total: totales.get(brecha.empresa)! },
-  }))
+  return casos.map(caso => ({ params: { id: caso.id }, props: { caso } }))
 }
-
-const { brecha: b, total: count } = Astro.props
-const { nombre } = b
-const url = '/empresa/' + b.empresa + '/'
-const plazo = frasePlazo(b)
-const origen = origenes.find((o) => o.id === b.origen)
-const hermanas = b.origen ? brechas.filter((o) => o.origen === b.origen && o.slug !== b.slug) : []
-// Algunos proveedores tienen su propia ficha: en ella sobra decir que el problema estuvo en un proveedor.
-const ajeno = origen && !origen.nombre.startsWith(nombre)
+interface Props { caso: Caso }
+const { caso } = Astro.props
 ---
-
-<Layout
-  title={tituloBrecha(b)}
-  modified={b.revision}
-  description={descripcionBrecha(b)}
-  article={{ headline: b.titulo, company: nombre, url, sources: b.fuentes.map(([, href]) => href).filter(Boolean) }}
->
+<Layout title={caso.nombre + ' · ' + fechaLarga(caso.fecha)} description={caso.resumen}>
   <article>
-    <a class="back" href="/brechas/">
-      <Icon name="back" />
-      Todas las brechas
-    </a>
-    <div class="meta">
-      <a href={url}>
-        <Logo id={b.empresa} size={30} />
-        {nombre}
-      </a>
-      <Etiquetas empresa={b} porConfirmar={!!b.revisar} enlaces />
-      <span>
-        Aviso del <time datetime={b.fecha}>{fecha(b.fecha)}</time>
-      </span>
-    </div>
-    <h1>{b.titulo}</h1>
-    <div class="rating">
-      Riesgo estimado <Riesgo nivel={b.riesgo} /> <a href="/criterios/#riesgo">¿Cómo lo valoramos?</a>
-    </div>
-    <h2>Qué pasó</h2>
-    <p>{b.hechos}</p>
-    {plazo && (
-      <p>
-        {plazo} <a href="/plazos/">Cuánto tardan otras entidades</a>.
-      </p>
-    )}
-    {hermanas.length > 0 ? (
-      <p>
-        El mismo ataque afectó también a{' '}
-        {hermanas.map((h, i) => (
-          <>
-            {i > 0 && (i === hermanas.length - 1 ? ' y a ' : ', a ')}
-            <a href={`/brecha/${h.slug}/`}>{h.nombre}</a>
-          </>
-        ))}
-        . <a href="/proveedores/">Ver otros ataques a proveedores</a>.
-      </p>
-    ) : (
-      ajeno && (
-        <p>
-          Según lo publicado, el problema estuvo en un proveedor: {origen.nombre}.{' '}
-          <a href="/proveedores/">Ver otros ataques a proveedores</a>.
-        </p>
-      )
-    )}
-    <h2>Qué datos pudieron quedar expuestos</h2>
-    <p>{b.datos}</p>
-    <h2>Qué hizo {b.publica === 'organismo' ? 'la entidad' : 'la empresa'}</h2>
-    <p>{b.respuesta}</p>
-    {b.sancion && (
-      <p>
-        <a href="/sanciones/">
-          {b.sancion.tipo === 'multa' ? 'Compara la multa con las demás del registro' : 'Ver otras resoluciones del registro'}
-        </a>
-        .
-      </p>
-    )}
-    <h2>Qué puedes hacer</h2>
-    <p>{b.consejo}</p>
-    {b.expuestos.length > 0 && (
-      <>
-        <p>Sigue los pasos según el dato que se haya filtrado:</p>
-        <ul class="guias-ficha">
-          {b.expuestos.map((d) => (
-            <li>
-              <a href={datosConGuia[d].ruta}>{datosConGuia[d].nombre}</a>
-            </li>
-          ))}
-        </ul>
-      </>
-    )}
-    <p>
-      Si necesitas ayuda, puedes llamar al <a href="tel:017">017</a>, la{' '}
-      <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">línea gratuita de INCIBE</Externo>.
-    </p>
-    <Pregunta {nombre} privacidad={b.privacidad} aviso={b.revisar ? undefined : b.aviso} />
-    <h2>Fuentes</h2>
-    <ul class="sources">
-      {b.fuentes.map(([label, href]) => (
-        <li>{href ? <Externo href={href}>{label}</Externo> : label}</li>
-      ))}
+    <h1>{caso.nombre}{caso.siglas && ' (' + caso.siglas + ')'}</h1>
+    <p class="meta">Sector {caso.sector.toLowerCase()} · Confirmación pública del <time datetime={caso.fecha}>{fechaLarga(caso.fecha)}</time></p>
+    <h2>Qué ocurrió</h2>
+    <p>{caso.hechos}</p>
+    <h2>Qué datos quedaron expuestos</h2>
+    <p>{caso.datos}</p>
+    <h2>Alcance conocido</h2>
+    <p>{caso.alcance}</p>
+    <h2>Fuentes públicas</h2>
+    <ul>
+      {caso.fuentes.map(f => <li><a href={f.url}>{f.titulo}<span class="externo"></span></a></li>)}
     </ul>
-    <Mia id={b.empresa} />
-    <a class="history" href={url}>
-      Historial de {nombre} · {count} {count === 1 ? 'brecha' : 'brechas'} <Icon name="arrow" />
-    </a>
-    <p class="note">Última revisión de la ficha: <time datetime={b.revision}>{fecha(b.revision)}</time>.</p>
-    <p class="note">
-      Ver <a href={ruta('brechas', { anio: b.fecha.slice(0, 4) })}>brechas de {b.fecha.slice(0, 4)}</a>,{' '}
-      <a href={ruta('brechas', { riesgo: b.riesgo })}>brechas de riesgo {b.riesgo.toLowerCase()}</a> o{' '}
-      <a href={ruta('brechas', { sector: claveSector(b.sector) })}>brechas del sector {b.sector}</a>.
-    </p>
   </article>
 </Layout>
-<script src="../../ficha.ts"></script>

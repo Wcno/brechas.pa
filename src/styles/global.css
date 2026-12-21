@@ -167,7 +167,6 @@ header,
 .action,
 .brand,
 .update,
-.risk,
 .back,
 header nav {
   display: flex;
@@ -206,7 +205,7 @@ footer a {
 }
 .brand {
   font: 500 27px/1 var(--serif);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
   gap: 7px;
 }
 .back {
@@ -232,83 +231,11 @@ h3 {
   line-height: 1.13;
   text-wrap: balance;
 }
-textarea {
-  border: 1px solid #dbdbdd;
-  border-radius: 8px;
-}
-.risk {
-  font-size: 14px;
-  gap: 9px;
-}
-/* Icono del riesgo: barras de intensidad en CSS puro (listas, criterios y <select>). */
-.risk::before,
-.niveles li::before,
-.nivel {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  /* Sin valor propio, cada barra usa el color del nivel. Declararlo aquí taparía el de .level1–3. */
-  background:
-    linear-gradient(var(--c), var(--c)) 0.5px 100% / 2.5px 4.5px no-repeat,
-    linear-gradient(var(--b2, var(--c)), var(--b2, var(--c))) 4px 100% / 2.5px 7px no-repeat,
-    linear-gradient(var(--b3, var(--c)), var(--b3, var(--c))) 7.5px 100% / 2.5px 9.5px no-repeat,
-    linear-gradient(var(--b4, var(--c)), var(--b4, var(--c))) 11px 100% / 2.5px 12px no-repeat;
-}
-.niveles li::before {
-  vertical-align: -1px;
-  margin-right: 7px;
-}
-.level0 {
-  --c: #df342b;
-}
-.level1 {
-  --c: #f17f30;
-  --b4: color-mix(in srgb, var(--c) 25%, transparent);
-}
-.level2 {
-  --c: #deab15;
-  --b3: color-mix(in srgb, var(--c) 25%, transparent);
-  --b4: var(--b3);
-}
-.level3 {
-  --c: #4f9160;
-  --b2: color-mix(in srgb, var(--c) 25%, transparent);
-  --b3: var(--b2);
-  --b4: var(--b2);
-}
 .note {
   font-size: 13px;
   color: var(--muted);
   margin-top: 24px;
   text-wrap: balance;
-}
-footer {
-  position: sticky;
-  top: 100svh;
-  margin-top: 96px;
-  overflow: hidden;
-  background: #f6f6f5;
-  color: var(--muted);
-  font-size: 14px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
-}
-footer > .marca-agua {
-  position: absolute;
-  top: -210px;
-  left: calc(50% - 860px);
-  width: 900px;
-  height: auto;
-  pointer-events: none;
-}
-footer .frame {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 72px 48px;
-  padding: 64px 0 36px;
 }
 /* La huella del logo (Huella.astro). Al pasar el ratón por ella o por su enlace, los anillos se
    separan del núcleo hacia fuera: cada uno crece según su distancia al centro (--anillo: 0 el
@@ -317,19 +244,17 @@ footer .frame {
    cuánto crece cada anillo: menos en el logo pequeño de la cabecera y el pie. */
 .huella {
   --respira: 0.018;
-  --amarillo: #f5ae00;
+  --azul: #164892;
   flex: none;
   overflow: visible;
 }
-.marca-agua {
-  --amarillo: #eeedeb;
-}
+
 .huella path {
   transform-box: view-box;
   transform-origin: 36px 38px;
 }
-.amarillo {
-  stroke: var(--amarillo, #f5ae00);
+.azul {
+  stroke: var(--azul, #164892);
 }
 .huella path:nth-child(1) {
   --anillo: 5;
@@ -361,221 +286,40 @@ footer .frame {
     transition-delay: calc(var(--anillo) * 28ms);
   }
 }
-footer .brand {
-  width: fit-content;
-  color: var(--ink);
-}
-.lema p {
-  max-width: 15em;
-  margin-top: 16px;
-  font: 400 19px/1.4 var(--serif);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-footer nav {
+
+::selection { background: #dce9fa; color: #122942; }
+main { padding-top: 12px; }
+.frame { max-width: 940px; }
+article, main:has(article) .back { max-width: 680px; margin-inline: auto; }
+main:has(article) .back { width: 100%; }
+article { font-size: 17px; line-height: 1.65; }
+article h1 { font-size: clamp(36px, 5vw, 54px); }
+article h2 { margin: 36px 0 12px; font-size: 28px; }
+article p + p { margin-top: 16px; }
+article .meta { color: var(--muted); margin-top: 16px; font-size: 15px; }
+article ul { padding-inline-start: 20px; }
+article li { margin-block: 10px; }
+article a, footer a { color: #174884; text-decoration: underline; }
+footer { margin-top: 80px; background: #f7f7f6; color: var(--muted); }
+footer .frame {
   display: flex;
-  gap: 64px;
-}
-footer h2 {
-  margin-bottom: 10px;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  letter-spacing: inherit;
-}
-footer ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-footer li a {
-  display: inline-flex;
-  padding: 5px 0;
-}
-footer a[aria-current] {
-  color: var(--ink);
-}
-footer a:hover {
-  color: var(--red);
-}
-.credito {
-  grid-column: 1 / -1;
-  font-size: 13px;
-}
-.credito a {
-  color: var(--ink);
-  text-decoration: underline;
-}
-@media (max-width: 940px) {
-  .frame {
-    width: calc(100% - 56px);
-  }
-  footer .frame {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-  .risk {
-    font-size: 13px;
-  }
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  padding-block: 32px;
+  font-size: 14px;
 }
 @media (max-width: 760px) {
-  .frame {
-    width: calc(100% - 40px);
-  }
-  header {
-    height: 68px;
-    font-size: 12px;
-  }
-  header nav {
-    gap: 16px;
-  }
-  .resto {
-    display: none;
-  }
-  .update {
-    gap: 6px;
-    line-height: 1.35;
-  }
-  .update i {
-    width: 6px;
-    height: 6px;
-  }
-  .action {
-    gap: 5px;
-  }
-  .brand {
-    font-size: 22px;
-  }
-  .brand .huella {
-    width: 23px;
-    height: 25px;
-  }
-  .back {
-    margin-bottom: 30px;
-  }
-  .risk {
-    grid-area: 3/1/4/3;
-    font-size: 12px;
-    gap: 6px;
-  }
-  .risk::before {
-    width: 12px;
-    height: 12px;
-    background-size:
-      2px 4px,
-      2px 6px,
-      2px 8px,
-      2px 10px;
-    background-position:
-      0.5px 100%,
-      3.5px 100%,
-      6.5px 100%,
-      9.5px 100%;
-  }
-  footer > .marca-agua {
-    top: 60px;
-    left: auto;
-    right: -230px;
-    width: 560px;
-  }
-  footer .frame {
-    grid-template-columns: 1fr;
-    gap: 44px;
-    padding: 48px 0 28px;
-  }
-  footer nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px 24px;
-  }
-  footer li a {
-    padding: 8px 0;
-  }
+  .frame { width: calc(100% - 40px); }
+  header { height: 66px; }
+  header nav { gap: 15px; }
+  .brand { font-size: 23px; }
+  .back { margin: 8px 0 28px; }
+  .update { font-size: 12px; max-width: 155px; }
+  footer { margin-top: 48px; }
 }
-/* En el móvil no caben los iconos y los tres nombres. */
-@media (max-width: 520px) {
-  header .action > :is(svg, .ic) {
-    display: none;
-  }
-  header nav {
-    flex: none;
-    gap: 14px;
-    white-space: nowrap;
-  }
-}
-@media (max-width: 380px) {
-  .frame {
-    width: calc(100% - 28px);
-  }
-  header {
-    font-size: 11px;
-  }
-}
-@media (max-width: 350px) {
-  header nav {
-    gap: 10px;
-  }
-  header .brand {
-    font-size: 18px;
-  }
-}
-@media (max-width: 340px) {
-  header nav :is(svg, .ic) {
-    display: none;
-  }
-}
-/* Al cambiar de página, la cabecera se queda quieta y el logo de la fila viaja a la ficha. */
-@view-transition {
-  navigation: auto;
-}
-header.frame {
-  view-transition-name: cabecera;
-}
-article .meta img {
-  view-transition-name: logo;
-}
-::view-transition-group(*) {
-  animation-duration: 0.26s;
-  animation-timing-function: var(--ease-out);
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.16s;
-}
-/* Respuesta al pulsar: muy leve, porque se usan a menudo. */
-:is(#filtrar, #limpiar, #borrar, .manifest, .back, header nav a) {
-  transition: scale 0.16s var(--ease-out);
-}
-:is(#filtrar, #limpiar, #borrar, .manifest, .back, header nav a):active {
-  scale: 0.97;
-}
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-  * {
-    transition: none !important;
-  }
-  *,
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-.shortdate {
-  display: none;
-}
-@media (max-width: 760px) {
-  .shortdate {
-    display: inline;
-  }
-  .longdate {
-    display: none;
-  }
-}
-.source,
-.source .externo {
-  display: inline-flex;
-  align-items: center;
+@media (max-width: 370px) {
+  .frame { width: calc(100% - 32px); }
+  header nav { gap: 10px; }
+  .brand { font-size: 20px; }
 }
