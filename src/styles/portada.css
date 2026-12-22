@@ -45,7 +45,6 @@
 .filters input::placeholder { color: var(--muted); opacity: 1; }
 .filters label:focus-within { outline: 2px solid #164892; outline-offset: 2px; }
 .filters input:focus { outline: none; }
-.filters select { cursor: pointer; padding-right: 26px; }
 .list { margin: 0; padding: 0; list-style: none; }
 .row, .labels {
   display: grid;
@@ -80,7 +79,7 @@
   .filters { grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
   .filters label, .filters select:first-of-type { grid-column: span 2; }
   .filters input { font-size: 16px; }
-  .filters select { height: 44px; padding: 0 6px; font-size: 14px; }
+  .filters select { height: 46px; font-size: 14px; }
   .list { border-top: 1px solid var(--line); }
   .row { grid-template-columns: 36px auto 1fr 18px; gap: 7px 10px; padding: 18px 0; }
   .mark { width: 36px; height: 36px; align-self: start; grid-row: span 3; }
@@ -95,8 +94,6 @@
   .sector::after { content: "·"; margin-left: 10px; }
 }
 @media (max-width: 365px) {
-  .filters { grid-template-columns: 1.1fr 1fr; }
-  .filters select { font-size: 13px; padding: 0 1px; }
   .heading { gap: 9px; }
   .heading h2, .heading a { font-size: 13px; }
   .heading .download .ic { display: none; }
@@ -117,6 +114,119 @@
 [data-estado="investigacion"] .status,
 [data-estado="sin-confirmar"] .status { color: #804807; background: #fff0d6; }
 [data-estado="intento"] .status { color: #644093; background: #f2eafb; }
-@media (min-width: 931px) {
-  .filters select { padding-right: 6px; }
+
+/* Desplegables. Donde no existe `base-select` queda el botón con su flecha y el menú del sistema. */
+.filters select {
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2352647b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  appearance: none;
+  padding-inline: 14px 36px;
+  background: white var(--chevron) right 12px center / 16px no-repeat;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.filters select:hover { border-color: #7f98b9; background-color: #f8fafd; }
+.filters select:focus-visible { outline: 2px solid #164892; outline-offset: 2px; }
+/* Un filtro aplicado se distingue de uno en reposo; el orden siempre tiene valor. */
+.filters select:not(:last-of-type):has(option:checked:not(:first-of-type)) {
+  color: #164892;
+  border-color: #7ea3d4;
+  background-color: #f1f6fd;
+}
+@supports (appearance: base-select) {
+  .filters select, .filters select::picker(select) { appearance: base-select; }
+  .filters select {
+    align-items: center;
+    padding-right: 12px;
+    background-image: none;
+  }
+  .filters select::picker-icon {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background: var(--chevron) center / contain;
+    transition: rotate .2s var(--ease-out);
+  }
+  .filters select:open { border-color: #164892; }
+  .filters select:open::picker-icon { rotate: 180deg; }
+  .filters select::picker(select) {
+    min-width: max(anchor-size(width), 190px);
+    max-width: calc(100vw - 32px);
+    margin-block: 6px;
+    position-try-order: normal;
+    padding: 6px;
+    border: 1px solid #d3dce8;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 6px rgb(20 38 63 / .06), 0 14px 34px rgb(20 38 63 / .14);
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity .16s var(--ease-out), translate .16s var(--ease-out), overlay .16s allow-discrete, display .16s allow-discrete;
+  }
+  .filters select:open::picker(select) { opacity: 1; translate: 0; }
+  .filters select:last-of-type::picker(select) {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: block-start span-inline-start;
+  }
+  /* Si no caben casi todas las opciones debajo, el menú se abre hacia arriba. */
+  @media (min-height: 520px) {
+    .filters select::picker(select) { min-height: 130px; }
+    .filters select:first-of-type::picker(select) { min-height: 280px; }
+  }
+  @starting-style {
+    .filters select:open::picker(select) { opacity: 0; translate: 0 -6px; }
+  }
+  .filters option {
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .filters option:hover, .filters option:focus-visible { background: #eef3fa; outline: none; }
+  .filters option:checked { color: #164892; font-weight: 600; }
+  .filters option::checkmark {
+    content: "";
+    order: 2;
+    width: 14px;
+    height: 7px;
+    margin-left: auto;
+    border: solid #164892;
+    border-width: 0 0 2px 2px;
+    rotate: -45deg;
+    scale: .8;
+    translate: 0 -2px;
+  }
+  .filters option span { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .filters option:has(span)::checkmark { margin-left: 0; }
+  .filters option[value]:has(span)::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--punto, #7d8ea5);
+  }
+  .filters option[value="verificado"] { --punto: #1c9a72; }
+  .filters option[value="incidente"] { --punto: #2f72cc; }
+  .filters option[value="investigacion"], .filters option[value="sin-confirmar"] { --punto: #d98514; }
+  .filters option[value="intento"] { --punto: #8656bd; }
+  .filters option[value="avisos"]::before { display: none; }
+  .filters hr { margin: 6px 10px; border: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 365px) {
+  .filters select { font-size: 13px; padding-inline: 10px 28px; background-position: right 8px center; }
+  @supports (appearance: base-select) {
+    .filters select { padding-right: 8px; gap: 2px; }
+  }
+}
+@media (pointer: coarse) {
+  .filters option { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filters select, .filters select::picker(select), .filters select::picker-icon { transition: none; }
 }

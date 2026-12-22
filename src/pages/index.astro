@@ -24,9 +24,11 @@ import { casos, avisos, entradas, estados, fechaCorta } from '../data/registro'
       </label>
       <select aria-label="Estado">
         <option value="">Todos los estados</option>
-        <option value="avisos">Otros avisos ({avisos.length})</option>
-        {Object.entries(estados).map(([id, nombre]) => (
-          <option value={id}>{nombre} ({entradas.filter(e => e.estado === id).length})</option>
+        <option value="verificado">{estados.verificado} <span>({casos.length})</span></option>
+        <hr />
+        <option value="avisos">Todos los avisos <span>({avisos.length})</span></option>
+        {Object.entries(estados).filter(([id]) => id !== 'verificado').map(([id, nombre]) => (
+          <option value={id}>{nombre} <span>({avisos.filter(e => e.estado === id).length})</span></option>
         ))}
       </select>
       <select aria-label="Sector">
