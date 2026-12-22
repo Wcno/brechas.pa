@@ -181,6 +181,26 @@ export const avisos: Aviso[] = [
     ]
   },
   {
+    "id": "radimagen-2026-05-03",
+    "pais": "PA",
+    "estado": "sin-confirmar",
+    "nombre": "Radimagen",
+    "sector": "Privado",
+    "fecha": "2026-05-03",
+    "resumen": "Presunta filtración de datos de pacientes.",
+    "hechos": "Un informe de la firma Vecert, recogido por La Estrella de Panamá, vinculó a la red de Radimagen con registros ofrecidos en el mercado negro y situó el caso a comienzos de mayo. No encontramos un comunicado de la empresa ni una confirmación de las autoridades.",
+    "fuentes": [
+      {
+        "titulo": "La Estrella de Panamá · Informe de Vecert sobre los registros en venta",
+        "url": "https://www.laestrella.com.pa/economia/panama-figura-entre-los-paises-con-mas-datos-filtrados-en-la-dark-web-LK22829244"
+      },
+      {
+        "titulo": "Demóstenes García · Análisis de los reportes y de lo que falta por confirmar",
+        "url": "https://www.demogar.com/2026/05/04/medico-medico/"
+      }
+    ]
+  },
+  {
     "id": "contraloria-2026-05-03",
     "pais": "PA",
     "estado": "incidente",
@@ -201,6 +221,34 @@ export const avisos: Aviso[] = [
     ]
   },
   {
+    "id": "minimed-2026-05-02",
+    "pais": "PA",
+    "estado": "sin-confirmar",
+    "nombre": "MiniMed",
+    "sector": "Privado",
+    "fecha": "2026-05-02",
+    "resumen": "Presunta filtración de datos de pacientes.",
+    "hechos": "En febrero, un vendedor ofreció en un foro una supuesta base de datos de MiniMed con unos 400,000 registros. Un informe de la firma Vecert volvió a señalar a la empresa a comienzos de mayo. Según Destino Panamá, MiniMed reconoció una incidencia técnica asociada a servicios externos y activó sus protocolos internos. No encontramos el texto de su comunicado ni una confirmación oficial de que se expusieran datos. La cifra procede del vendedor y no se ha verificado.",
+    "fuentes": [
+      {
+        "titulo": "Destino Panamá · Respuesta de MiniMed",
+        "url": "https://destinopanama.com.pa/2026/05/la-historia-clinica-en-la-mira/"
+      },
+      {
+        "titulo": "La Estrella de Panamá · Informe de Vecert sobre los registros en venta",
+        "url": "https://www.laestrella.com.pa/economia/panama-figura-entre-los-paises-con-mas-datos-filtrados-en-la-dark-web-LK22829244"
+      },
+      {
+        "titulo": "Demóstenes García · Análisis de los reportes y de lo que falta por confirmar",
+        "url": "https://www.demogar.com/2026/05/04/medico-medico/"
+      },
+      {
+        "titulo": "Brinztech · Alerta de febrero sobre la oferta en un foro (en inglés)",
+        "url": "https://www.brinztech.com/breach-alerts/brinztech-alert-400000-records-of-minimed-panama-on-sale/"
+      }
+    ]
+  },
+  {
     "id": "panama-emprende-2026-04-25",
     "pais": "PA",
     "estado": "incidente",
@@ -213,6 +261,26 @@ export const avisos: Aviso[] = [
       {
         "titulo": "La Prensa · Declaraciones de la AIG",
         "url": "https://www.prensa.com/economia/panama-emprende-sufre-ataque-cibernetico-mici-y-la-aig-investigan/"
+      }
+    ]
+  },
+  {
+    "id": "bladex-2026-04-22",
+    "pais": "PA",
+    "estado": "sin-confirmar",
+    "nombre": "Bladex",
+    "sector": "Privado",
+    "fecha": "2026-04-22",
+    "resumen": "Presunto ataque de ransomware atribuido a LockBit 5.0.",
+    "hechos": "El 22 de abril, FalconFeeds alertó de que el grupo LockBit 5.0 se atribuía un ataque contra el banco y amenazaba con publicar información. Devel Group señaló que no había evidencia pública que confirmara la autenticidad de los datos ni el alcance del incidente. No encontramos un comunicado de Bladex sobre el caso.",
+    "fuentes": [
+      {
+        "titulo": "Devel Group · Análisis de la publicación atribuida a LockBit 5.0",
+        "url": "https://devel.group/blog/bladex-aparece-en-portal-de-filtracion-atribuido-a-lockbit-5-0"
+      },
+      {
+        "titulo": "FalconFeeds en X · Alerta sobre Bladex (en inglés)",
+        "url": "https://x.com/FalconFeedsio/status/2047037796838494293"
       }
     ]
   },
@@ -258,6 +326,26 @@ export const avisos: Aviso[] = [
       {
         "titulo": "Panorama Económico en Instagram",
         "url": "https://www.instagram.com/reel/DXDfrY0jaLo/"
+      }
+    ]
+  },
+  {
+    "id": "toabre-2026-03-31",
+    "pais": "PA",
+    "estado": "sin-confirmar",
+    "nombre": "Parque Eólico Toabré",
+    "sector": "Privado",
+    "fecha": "2026-03-31",
+    "resumen": "Presunto ataque de ransomware atribuido a Everest.",
+    "hechos": "El 31 de marzo, Ransomware.live registró que el grupo Everest se atribuía un ataque contra el parque. Un informe de la firma Vecert, recogido por La Estrella de Panamá, volvió a mencionarlo y fechó un incidente el 9 de mayo. No encontramos un comunicado de la empresa ni una confirmación de las autoridades.",
+    "fuentes": [
+      {
+        "titulo": "La Estrella de Panamá · Informe de Vecert sobre incidentes en Panamá",
+        "url": "https://www.laestrella.com.pa/economia/panama-figura-entre-los-paises-con-mas-datos-filtrados-en-la-dark-web-LK22829244"
+      },
+      {
+        "titulo": "Ransomware.live · Registro de la atribución, sin verificar (en inglés)",
+        "url": "https://www.ransomware.live/id/UGFycXVlIEXDs2xpY28gVG9hYnLDqUBldmVyZXN0"
       }
     ]
   },
