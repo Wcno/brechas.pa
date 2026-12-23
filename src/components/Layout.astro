@@ -3,11 +3,12 @@ import '../styles/global.css'
 import Huella from './Huella.astro'
 import Icon from './Icon.astro'
 import { fechaCorta, revision } from '../data/registro'
+import { ruta } from '../data/ruta'
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props
-const portada = Astro.url.pathname === '/'
-const criterios = Astro.url.pathname.startsWith('/criterios')
+const portada = Astro.url.pathname === ruta('/')
+const criterios = Astro.url.pathname.startsWith(ruta('/criterios'))
 ---
 <!doctype html>
 <html lang="es-PA">
@@ -16,26 +17,26 @@ const criterios = Astro.url.pathname.startsWith('/criterios')
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · brechas.pa</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href={ruta('/icon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="frame">
-      <a class="brand" href="/"><Huella width={33} height={36} />brechas.pa</a>
+      <a class="brand" href={ruta('/')}><Huella width={33} height={36} />brechas.pa</a>
       <nav aria-label="Principal">
-        <a class="action" href="/" aria-current={portada ? 'page' : undefined}>Registro</a>
-        <a class="action" href="/criterios/" aria-current={criterios ? 'page' : undefined}>Criterios</a>
+        <a class="action" href={ruta('/')} aria-current={portada ? 'page' : undefined}>Registro</a>
+        <a class="action" href={ruta('/criterios/')} aria-current={criterios ? 'page' : undefined}>Criterios</a>
       </nav>
       <span class="update">Revisión del <time datetime={revision}>{fechaCorta(revision)}</time></span>
     </header>
     <main id="contenido" class="frame">
-      {!portada && <a class="back" href="/#registro"><Icon name="back" />Volver al registro</a>}
+      {!portada && <a class="back" href={ruta('/#registro')}><Icon name="back" />Volver al registro</a>}
       <slot />
     </main>
     <footer>
       <div class="frame">
         <span>© 2026 brechas.pa</span>
-        <a href="/criterios/">Cómo verificamos los casos</a>
+        <a href={ruta('/criterios/')}>Cómo verificamos los casos</a>
       </div>
     </footer>
   </body>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../components/Layout.astro'
+import { ruta } from '../data/ruta'
 import { revision, fechaLarga } from '../data/registro'
 ---
 <Layout title="Criterios de verificación" description="Qué evidencia exigimos para incluir una brecha de datos en el registro de Panamá de 2026.">
@@ -17,6 +18,6 @@ import { revision, fechaLarga } from '../data/registro'
     <p>Un incidente confirmado acredita que algo ocurrió, como la pérdida de control de una cuenta. Solo contamos como brecha verificada una exposición de datos confirmada.</p>
     <p>Un aviso sin confirmar necesita que un medio o una firma de seguridad identifique con claridad a una entidad que opera en Panamá. Dejamos fuera los nombres que solo aparecen en anuncios de atacantes o en listados automáticos.</p>
     <p>Las etiquetas de investigación, intento, alerta sin confirmar o ataque descartado reflejan lo que comunicaron las fuentes en la fecha indicada. El registro y su descarga incluyen todos los estados.</p>
-    <p><a href="/#registro">Consultar el registro completo</a></p>
+    <p><a href={ruta('/#registro')}>Consultar el registro completo</a></p>
   </article>
 </Layout>

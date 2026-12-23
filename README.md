@@ -2,6 +2,8 @@
 
 Registro independiente de brechas verificadas y otros avisos de seguridad en Panamá en 2026. Es una adaptación de [brechas.es](https://github.com/midudev/brechas.es) de midudev.
 
+Consulta el registro en <https://wcno.github.io/brechas.pa/>.
+
 La portada permite buscar por entidad o tipo de dato y filtrar por estado o sector. Cada ficha distingue los hechos confirmados de lo que aún se desconoce y enlaza las fuentes. La lista se puede descargar en JSON desde `/datos/registro.json`.
 
 ![Portada del registro de Panamá](.github/portada.png)

@@ -1,9 +1,10 @@
 ---
 import Layout from '../components/Layout.astro'
+import { ruta } from '../data/ruta'
 ---
 <Layout title="Página no encontrada" description="La página solicitada no existe.">
   <article>
     <h1>Página no encontrada</h1>
-    <p>Consulta el <a href="/#registro">registro de brechas de Panamá</a> para buscar por entidad o dato.</p>
+    <p>Consulta el <a href={ruta('/#registro')}>registro de brechas de Panamá</a> para buscar por entidad o dato.</p>
   </article>
 </Layout>

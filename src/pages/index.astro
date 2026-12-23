@@ -1,5 +1,6 @@
 ---
 import Layout from '../components/Layout.astro'
+import { ruta } from '../data/ruta'
 import Icon from '../components/Icon.astro'
 import '../styles/portada.css'
 import { casos, avisos, entradas, estados, fechaCorta } from '../data/registro'
@@ -7,13 +8,13 @@ import { casos, avisos, entradas, estados, fechaCorta } from '../data/registro'
 <Layout title="Brechas de seguridad en Panamá en 2026" description="Consulta las brechas confirmadas en Panamá durante 2026, qué información quedó expuesta y las fuentes de cada caso.">
   <section class="intro">
     <h1>Brechas y avisos en <em>Panamá</em></h1>
-    <p>{casos.length} brechas verificadas y {avisos.length} avisos adicionales en 2026. <a href="/criterios/#otros-avisos">Qué significa cada estado</a></p>
+    <p>{casos.length} brechas verificadas y {avisos.length} avisos adicionales en 2026. <a href={ruta('/criterios/#otros-avisos')}>Qué significa cada estado</a></p>
   </section>
   <section id="registro" aria-labelledby="titulo">
     <div class="heading">
       <h2 id="titulo">Registros <span id="total" aria-live="polite">{entradas.length}</span></h2>
 
-      <a class="download" href="/datos/registro.json" download="brechas-pa-2026.json" aria-label="Descargar registro completo en JSON"><Icon name="down" /> <span>Descargar </span>JSON</a>
+      <a class="download" href={ruta('/datos/registro.json')} download="brechas-pa-2026.json" aria-label="Descargar registro completo en JSON"><Icon name="down" /> <span>Descargar </span>JSON</a>
     </div>
     <div class="filters" role="search" hidden>
       <label>
@@ -46,7 +47,7 @@ import { casos, avisos, entradas, estados, fechaCorta } from '../data/registro'
     <ul class="list">
       {entradas.map(caso => (
         <li data-estado={caso.estado} data-sector={caso.sector} data-busqueda={[caso.nombre, caso.siglas, caso.resumen, estados[caso.estado], caso.estado === 'verificado' ? caso.datos + ' ' + caso.etiquetas.join(' ') : caso.hechos].join(' ')}>
-          <a class="row" href={(caso.estado === 'verificado' ? '/brecha/' : '/aviso/') + caso.id + '/'}>
+          <a class="row" href={ruta((caso.estado === 'verificado' ? '/brecha/' : '/aviso/') + caso.id + '/')}>
             <span class="mark"><Icon name={caso.sector === 'Público' ? 'publica' : 'sector'} size={23} /></span>
             <div class="info">
               <h3>{caso.nombre}{caso.siglas && ' (' + caso.siglas + ')'}</h3>
